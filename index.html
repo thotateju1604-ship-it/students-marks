@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Result Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 15px;
+            width: 320px;
+            margin: auto;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #00c9a7;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #00a88a;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Student Result Calculator</h2>
+
+    <input type="number" id="sub1" placeholder="Subject 1 Marks" min="0" max="100">
+    <input type="number" id="sub2" placeholder="Subject 2 Marks" min="0" max="100">
+    <input type="number" id="sub3" placeholder="Subject 3 Marks" min="0" max="100">
+    <input type="number" id="sub4" placeholder="Subject 4 Marks" min="0" max="100">
+    <input type="number" id="sub5" placeholder="Subject 5 Marks" min="0" max="100">
+
+    <button onclick="calculateResult()">Calculate</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculateResult() {
+    let marks = [];
+
+    for (let i = 1; i <= 5; i++) {
+        let value = document.getElementById("sub" + i).value;
+
+        if (value === "") {
+            alert("Please enter all subject marks");
+            return;
+        }
+
+        let num = Number(value);
+
+        if (num < 0 || num > 100) {
+            alert("Marks should be between 0 and 100");
+            return;
+        }
+
+        marks.push(num);
+    }
+
+    let total = marks.reduce((sum, m) => sum + m, 0);
+    let percentage = total / marks.length;
+
+    let grade = "";
+
+    if (percentage >= 90) grade = "A+";
+    else if (percentage >= 75) grade = "A";
+    else if (percentage >= 60) grade = "B";
+    else if (percentage >= 50) grade = "C";
+    else grade = "Fail";
+
+    document.getElementById("result").innerHTML =
+        "Total Marks: " + total + "<br>" +
+        "Percentage: " + percentage.toFixed(2) + "%<br>" +
+        "Grade: " + grade;
+}
+</script>
+
+</body>
+</html>
